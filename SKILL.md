@@ -1,6 +1,7 @@
 ---
 name: ai-skill-optimizer
 description: Create, update, stabilize, and forward-test project-local skills in E:\Flix Windows\.windsurf\skills. Use when the user asks to make a new skill, improve an existing skill, make a skill usable by a fresh AI, reduce tool instability, add validation scripts, or wire a skill into the paired AI button notes under 调用ai功能.md and 调用ai功能：按钮定义.md.
+disable-model-invocation: true
 ---
 
 # AI Skill Optimizer
