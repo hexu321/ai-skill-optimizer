@@ -9,7 +9,7 @@ Use this reference when a skill must be stable enough for a fresh AI to use with
 Use prompts that resemble real user requests:
 
 ```text
-Use the project skill at E:\Flix Windows\.windsurf\skills\<skill-name>\SKILL.md to <real task>. Follow the skill exactly.
+Use the project skill at .windsurf\skills\<skill-name>\SKILL.md to <real task>. Follow the skill exactly.
 ```
 
 Avoid prompts like:
@@ -47,8 +47,8 @@ A skill is stable enough when a fresh AI can:
 For button changes, always validate the exact pair:
 
 ```powershell
-rg -n "button-example" "E:\Flix Windows\全新库\A4专题研究\B10个人调整（支援未来！！！）\调用ai功能.md"
-rg -n "\^button-example" "E:\Flix Windows\全新库\A4专题研究\B10个人调整（支援未来！！！）\调用ai功能：按钮定义.md"
+rg -n "button-example" "全新库\A4专题研究\B10个人调整（支援未来！！！）\调用ai功能.md"
+rg -n "\^button-example" "全新库\A4专题研究\B10个人调整（支援未来！！！）\调用ai功能：按钮定义.md"
 ```
 
 Do not count prose examples like `button-xxx` as real buttons.

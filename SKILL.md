@@ -1,6 +1,6 @@
 ---
 name: ai-skill-optimizer
-description: Create, update, stabilize, and forward-test project-local skills in E:\Flix Windows\.windsurf\skills. Use when the user asks to make a new skill, improve an existing skill, make a skill usable by a fresh AI, reduce tool instability, add validation scripts, or wire a skill into the paired AI button notes under 调用ai功能.md and 调用ai功能：按钮定义.md.
+description: Create, update, stabilize, and forward-test project-local skills in .windsurf\skills. Use when the user asks to make a new skill, improve an existing skill, make a skill usable by a fresh AI, reduce tool instability, add validation scripts, or wire a skill into the paired AI button notes under 调用ai功能.md and 调用ai功能：按钮定义.md.
 disable-model-invocation: true
 ---
 
@@ -10,19 +10,19 @@ disable-model-invocation: true
 
 Create or optimize project-local skills so a fresh AI can use them accurately with minimal context leakage, stable tool usage, and clear validation evidence.
 
-Keep `E:\Flix Windows\.windsurf` as the source of truth for this project. Prefer updating existing skills, references, scripts, workflows, and button notes there instead of creating parallel copies elsewhere.
+Keep `.windsurf` as the source of truth for this project. Prefer updating existing skills, references, scripts, workflows, and button notes there instead of creating parallel copies elsewhere.
 
 ## Required First Checks
 
 Before creating or changing a skill:
 
-1. Inspect `E:\Flix Windows\.windsurf\skills` for an existing relevant skill.
-2. Inspect `E:\Flix Windows\.windsurf\workflows` if the task mentions a workflow, handoff, prompt asset, automation, or local process.
+1. Inspect `.windsurf\skills` for an existing relevant skill.
+2. Inspect `.windsurf\workflows` if the task mentions a workflow, handoff, prompt asset, automation, or local process.
 3. If the user names a path, open that exact path first.
 4. Read the system `skill-creator` source before substantial skill creation or optimization:
 
 ```text
-C:\Users\19834\.codex\skills\.system\skill-creator\SKILL.md
+%USERPROFILE%\.codex\skills\.system\skill-creator\SKILL.md
 ```
 
 Use it as the method authority for:
@@ -74,7 +74,7 @@ Low freedom means fixed paths, fixed commands, fixed read/write boundary, blocke
 For a new project skill, create it under:
 
 ```text
-E:\Flix Windows\.windsurf\skills\<skill-name>
+.windsurf\skills\<skill-name>
 ```
 
 For an existing skill, preserve local structure and patch only the needed files.
@@ -123,7 +123,7 @@ regression_result: <passed | failed | not run>
 Use forward testing for complex or fragile skills. The prompt should look like a real user request:
 
 ```text
-Use the project skill at E:\Flix Windows\.windsurf\skills\<skill-name>\SKILL.md to do <task>. Follow the skill exactly.
+Use the project skill at .windsurf\skills\<skill-name>\SKILL.md to do <task>. Follow the skill exactly.
 ```
 
 Do not tell the test agent your suspected bug, desired fix, or hidden expected answer unless the test specifically requires it.
@@ -133,7 +133,7 @@ If testing could modify live systems, use dry-run, read-only mode, fixtures, or 
 For a fuller test protocol, read:
 
 ```text
-E:\Flix Windows\.windsurf\skills\ai-skill-optimizer\references\forward-test-and-button-protocol.md
+references\forward-test-and-button-protocol.md
 ```
 
 ## Button Wiring Rule
@@ -143,7 +143,7 @@ When the user asks to add or modify a button for a skill, workflow, prompt, link
 Display file:
 
 ```text
-E:\Flix Windows\全新库\A4专题研究\B10个人调整（支援未来！！！）\调用ai功能.md
+全新库\A4专题研究\B10个人调整（支援未来！！！）\调用ai功能.md
 ```
 
 Rules:
@@ -155,7 +155,7 @@ Rules:
 Definition file:
 
 ```text
-E:\Flix Windows\全新库\A4专题研究\B10个人调整（支援未来！！！）\调用ai功能：按钮定义.md
+全新库\A4专题研究\B10个人调整（支援未来！！！）\调用ai功能：按钮定义.md
 ```
 
 Rules:
@@ -194,7 +194,7 @@ For a button edit:
 
 Before reporting done:
 
-- The skill path exists under `E:\Flix Windows\.windsurf\skills`.
+- The skill path exists under `.windsurf\skills`.
 - `SKILL.md` frontmatter has `name` and `description`.
 - Any added script or validator has been run, or the reason it was not run is reported.
 - If a button was requested, the display file contains the exact `button-xxx` ID.
